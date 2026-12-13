@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro Engine</title>
+<meta name="description" content="Free tools for 3D GameStudio (Recast pathfinding, FBX import) and the Nitro game engine, by Jason Dube.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "DejaVu Sans", Verdana, sans-serif; }
+  a { color: #ff5a4e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px solid var(--red); background: radial-gradient(ellipse at 20% 0%, #3a0d0d 0%, var(--bg) 70%); }
+  header .wrap { display: flex; align-items: center; gap: 28px; padding: 40px 24px 32px; }
+  header img { width: 132px; height: 132px; }
+  h1 { margin: 0; font-size: 54px; letter-spacing: 4px; text-transform: uppercase; line-height: 1; }
+  h1 span { color: var(--red); }
+  .tag { margin: 10px 0 0; color: var(--dim); font-size: 18px; }
+  nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  h2 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; margin: 48px 0 16px; }
+  h2::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red); margin-right: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px 24px; margin: 0 0 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .ready { background: var(--red); color: #fff; }
+  .soon { border: 1px solid var(--dim); color: var(--dim); }
+  .card p { margin: 10px 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
+  .one { margin-top: 14px; max-width: 520px; }
+  code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 640px) { header .wrap { flex-direction: column; text-align: center; } nav { justify-content: center; } .shots { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="images/logo.png" alt="Nitro logo">
+    <div>
+      <h1><span>Nitro</span> Engine</h1>
+      <p class="tag">Free tools for 3D GameStudio, and a game engine in the making.</p>
+      <nav>
+        <a href="#gamestudio">GameStudio tools</a>
+        <a href="#nitro">The Nitro engine</a>
+        <a href="https://github.com/nitroengine">GitHub</a>
+        <a href="mailto:jason@nitroengine.dev">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="gamestudio">GameStudio tools</h2>
+  <p>Everything here works with the <b>free edition</b> of 3D GameStudio A8: no engine plugins, no paid version needed. All of it is free to use, change and share (zlib licence). Ideas, fixes and additions are welcome.</p>
+
+  <div class="card">
+    <h3>Recast Nav for GameStudio <span class="status ready">Available</span></h3>
+    <p>Recast/Detour, the open-source pathfinding behind Unity, Unreal, Godot and O3DE, for lite-C: one DLL and one header. It reads your level, builds a walk map in under a second, and finds routes round walls, up stairs and between floors. Crowds of bots steer round each other for free.</p>
+    <p>Comes with a playable first-person shooter template whose enemy squad patrols, hears, sees, takes cover, flanks and searches, in a test arena and in the classic AUM <i>Office</i> level.</p>
+    <p><a href="https://github.com/nitroengine/recast-nav-gamestudio">Download and tutorial on GitHub</a></p>
+    <div class="shots">
+      <img src="images/office_walkmap.jpg" alt="The Office level's walk map from above">
+      <img src="images/arena_squad.jpg" alt="The enemy squad in the test arena">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>fbx2mdl <span class="status soon">Coming soon</span></h3>
+    <p>Turns FBX characters, props and animations (Mixamo and others) into GameStudio <code>.mdl</code> models, without MED plugins. Textures come along, sizes come out in quants, and walks play in place so your script moves the model.</p>
+    <ul>
+      <li><b>Step 1, working:</b> animation baked into frames (MDL5) that <code>ent_animate</code> plays.</li>
+      <li><b>Step 2, next:</b> real bones (MDL7), for blending, bone attachments and <code>ent_bonerotate</code>.</li>
+    </ul>
+    <div class="one"><img src="images/fbx2mdl_walker.jpg" alt="A converted Mixamo walk in the Office level"></div>
+  </div>
+
+  <h2 id="nitro">The Nitro engine</h2>
+  <p>Nitro is my own game engine, in progress, with its editor LIME and its scripting language HEIDIC. More about it here as it takes shape.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    Jason Dube &middot; <a href="mailto:jason@nitroengine.dev">jason@nitroengine.dev</a> &middot; <a href="https://github.com/nitroengine">github.com/nitroengine</a>
+  </div>
+</footer>
+</body>
+</html>
