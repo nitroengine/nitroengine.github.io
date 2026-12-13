@@ -70,13 +70,15 @@
   </div>
 
   <div class="card">
-    <h3>fbx2mdl <span class="status soon">Coming soon</span></h3>
+    <h3>fbx2mdl <span class="status ready">Available</span></h3>
     <p>Turns FBX characters, props and animations (Mixamo and others) into GameStudio <code>.mdl</code> models, without MED plugins. Textures come along, sizes come out in quants, and walks play in place so your script moves the model.</p>
     <ul>
-      <li><b>Step 1, working:</b> animation baked into frames (MDL5) that <code>ent_animate</code> plays.</li>
-      <li><b>Step 2, next:</b> real bones (MDL7), for blending, bone attachments and <code>ent_bonerotate</code>.</li>
+      <li><b>Baked (MDL5):</b> every animation frame stored as a pose that <code>ent_animate</code> plays, with smooth joints on every edition.</li>
+      <li><b>Real bones (MDL7, <code>--bones</code>):</b> the skeleton itself, for heads that look at the player (<code>ent_bonerotate</code>), things held in hands (<code>vec_for_bone</code>) and smaller files. Bones work in the free edition; smooth weighted joints need Pro.</li>
     </ul>
-    <div class="one"><img src="images/fbx2mdl_walker.jpg" alt="A converted Mixamo walk in the Office level"></div>
+    <p>Comes with a demo: two converted walkers in the <i>Office</i> level, one of which turns its head to look at you.</p>
+    <p><a href="https://github.com/nitroengine/fbx2mdl">Download, demo and instructions on GitHub</a></p>
+    <div class="one"><img src="images/fbx2mdl_look.jpg" alt="The bones figure turns its head to look at the camera; the baked one can't"></div>
   </div>
 
   <h2 id="nitro">The Nitro engine</h2>
