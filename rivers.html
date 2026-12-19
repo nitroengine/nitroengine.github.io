@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivers - Nitro Engine</title>
+<meta name="description" content="Rivers and waterfalls in the Nitro engine: what's done and what's coming.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "DejaVu Sans", Verdana, sans-serif; }
+  a { color: #ff5a4e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px solid var(--red); background: radial-gradient(ellipse at 20% 0%, #3a0d0d 0%, var(--bg) 70%); }
+  header .wrap { display: flex; align-items: center; gap: 28px; padding: 40px 24px 32px; }
+  header img { width: 132px; height: 132px; }
+  h1 { margin: 0; font-size: 54px; letter-spacing: 4px; text-transform: uppercase; line-height: 1; }
+  h1 span { color: var(--red); }
+  .tag { margin: 10px 0 0; color: var(--dim); font-size: 18px; }
+  nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  h2 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; margin: 48px 0 16px; }
+  h2::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red); margin-right: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px 24px; margin: 0 0 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .ready { background: var(--red); color: #fff; }
+  .soon { border: 1px solid var(--dim); color: var(--dim); }
+  .card p { margin: 10px 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
+  .one { margin-top: 14px; max-width: 520px; }
+  code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 640px) { header .wrap { flex-direction: column; text-align: center; } nav { justify-content: center; } .shots { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+  .lines { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lines li { padding: 3px 0 3px 18px; position: relative; }
+  .lines li::before { content: ""; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; background: var(--red); }
+  kbd { background: #261e1e; border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 7px; font: 15px "DejaVu Sans Mono", monospace; }
+  .key { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 6px; font-size: 15px; color: var(--dim); }
+  .feat { list-style: none; padding: 0; margin: 0; }
+  .feat li { display: flex; gap: 14px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .feat li:last-child { border-bottom: 0; }
+  .st { flex: 0 0 92px; text-align: center; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 6px; }
+  .done { background: var(--red); color: #fff; }
+  .test { border: 1px solid #e0a526; color: #e0a526; }
+  .part { border: 1px solid var(--ink); color: var(--ink); }
+  .plan { border: 1px solid var(--dim); color: var(--dim); }
+  .feat b { font-weight: normal; color: var(--ink); }
+  .feat span.d { color: var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="nitro.html"><img src="images/logo.png" alt="Nitro logo"></a>
+    <div>
+      <h1><span>Rivers</span></h1>
+      <p class="tag">Rivers and waterfalls: what's done, and what's coming.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p>Draw a river along the ground and it digs its own bed, runs downhill, foams against its banks and breaks into a waterfall wherever the ground drops away. This page is the checklist we work from, kept up to date as features land.</p>
+  <div class="key"><span><span class="st done">Done</span> 31</span><span><span class="st test">In testing</span> 4</span><span><span class="st part">Partly</span> 4</span><span><span class="st plan">Planned</span> 30</span><span>of 69</span></div>
+  <p style="color:var(--dim);font-size:15px">Last updated 19 December 2026.</p>
+  <h2>Drawing a river</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Curve with handles</b> <span class="d">&mdash; Bezier points with in and out handles</span></span></li>
+    <li><span class="st done">Done</span><span><b>Points</b> <span class="d">&mdash; add, insert, remove and drag</span></span></li>
+    <li><span class="st done">Done</span><span><b>Width at each point</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Depth at each point</b> <span class="d">&mdash; one bed depth for the whole river for now</span></span></li>
+    <li><span class="st done">Done</span><span><b>Snaps to the ground</b></span></li>
+    <li><span class="st done">Done</span><span><b>Digs its own bed</b> <span class="d">&mdash; carved into the terrain, with a sloping bank</span></span></li>
+    <li><span class="st done">Done</span><span><b>Keeps plants out of the water</b></span></li>
+    <li><span class="st done">Done</span><span><b>Live while you drag</b></span></li>
+    <li><span class="st done">Done</span><span><b>Follows the ground</b> <span class="d">&mdash; the water runs down slopes instead of bridging over them</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Downhill check</b> <span class="d">&mdash; a warning when a river runs uphill</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rivers joining rivers</b> <span class="d">&mdash; junctions and tributaries</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rivers meeting lakes and the sea</b></span></li>
+  </ul></div>
+  <h2>The mesh</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Ribbon mesh</b></span></li>
+    <li><span class="st done">Done</span><span><b>Texture coordinates</b> <span class="d">&mdash; and a second set for the baked maps</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Detail where it&#x27;s needed</b> <span class="d">&mdash; detail is set by hand for now</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>A rounded surface across</b> <span class="d">&mdash; the surface is flat from bank to bank</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>End caps</b></span></li>
+    <li><span class="st part">Partly</span><span><b>Level of detail</b> <span class="d">&mdash; finer ripples only near the eye</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Streaming</b></span></li>
+  </ul></div>
+  <h2>How the water runs</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Flow map, baked</b> <span class="d">&mdash; faster where it narrows, steered along the banks</span></span></li>
+    <li><span class="st done">Done</span><span><b>Flows before it&#x27;s baked</b> <span class="d">&mdash; faster on steep stretches</span></span></li>
+    <li><span class="st part">Partly</span><span><b>Speed</b> <span class="d">&mdash; one speed per river, plus the narrows and banks; no speed per point yet</span></span></li>
+    <li><span class="st done">Done</span><span><b>No pulsing</b> <span class="d">&mdash; each stretch starts its ripple cycle at its own time</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Flow that builds up downstream</b></span></li>
+  </ul></div>
+  <h2>How it looks</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Foam</b> <span class="d">&mdash; gathering against the banks and trailing behind them</span></span></li>
+    <li><span class="st done">Done</span><span><b>Refraction</b> <span class="d">&mdash; the riverbed seen through the water, bent by the ripples</span></span></li>
+    <li><span class="st done">Done</span><span><b>Colour by depth</b> <span class="d">&mdash; and how far you can see into it</span></span></li>
+    <li><span class="st part">Partly</span><span><b>Reflections</b> <span class="d">&mdash; the sky and the sun; trees and banks not yet</span></span></li>
+    <li><span class="st done">Done</span><span><b>Ripples that move with the flow</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Caustics</b> <span class="d">&mdash; the dancing light on the riverbed</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Wet banks</b> <span class="d">&mdash; darker ground along the waterline</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rocks make foam</b> <span class="d">&mdash; rocks and models counted as banks in the bake</span></span></li>
+  </ul></div>
+  <h2>Waterfalls</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Found by themselves</b> <span class="d">&mdash; wherever the ground under a river drops steeply enough, the river breaks into a fall</span></span></li>
+    <li><span class="st done">Done</span><span><b>Falling sheets</b> <span class="d">&mdash; three layers of falling water, plus a sheet running down the cliff face</span></span></li>
+    <li><span class="st done">Done</span><span><b>Follows the hill below</b> <span class="d">&mdash; sheets that land on a slope run down it to the pool</span></span></li>
+    <li><span class="st done">Done</span><span><b>Spouts</b> <span class="d">&mdash; thin jets breaking into beads along the edges</span></span></li>
+    <li><span class="st done">Done</span><span><b>Spray and mist</b> <span class="d">&mdash; splash where the water lands, mist rising off it and curling back against the cliff</span></span></li>
+    <li><span class="st done">Done</span><span><b>Pool waves</b> <span class="d">&mdash; rings spreading out from where the water lands</span></span></li>
+    <li><span class="st done">Done</span><span><b>Cliff shadow</b> <span class="d">&mdash; the falling water shaded where the hill blocks the sun</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Falls in steps</b> <span class="d">&mdash; a river dropping onto a ledge and falling again</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rapids</b></span></li>
+  </ul></div>
+  <h2>Things in the water</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st test">In testing</span><span><b>Floating</b> <span class="d">&mdash; things float in rivers and are carried downstream with the current</span></span></li>
+    <li><span class="st test">In testing</span><span><b>Water height and flow anywhere</b> <span class="d">&mdash; one map of every river&#x27;s surface and the way it runs, for anything to ask</span></span></li>
+    <li><span class="st test">In testing</span><span><b>Wading</b> <span class="d">&mdash; the player slows down in the water, up to half speed at waist deep</span></span></li>
+    <li><span class="st test">In testing</span><span><b>The current pushes the player</b> <span class="d">&mdash; by how deep and how fast the water is: a shallow stream won&#x27;t move you, a deep fast one sweeps you off your feet</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Swimming</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Ripples where things move through it</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Underwater view</b></span></li>
+  </ul></div>
+  <h2>The land around it</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Reads the terrain&#x27;s height</b></span></li>
+    <li><span class="st done">Done</span><span><b>Changes the terrain</b> <span class="d">&mdash; the riverbed is dug in</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Sand and mud</b> <span class="d">&mdash; painted along the bed and banks</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Riverside plants</b> <span class="d">&mdash; reeds and willows placed by their distance from the water</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Erosion</b></span></li>
+  </ul></div>
+  <h2>Speed</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Instanced plants around it</b></span></li>
+    <li><span class="st done">Done</span><span><b>Bake in the background</b> <span class="d">&mdash; the flow bake never stops the editor</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Bake on the graphics card</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rivers skipped when far away</b></span></li>
+  </ul></div>
+  <h2>Bigger ideas</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st part">Partly</span><span><b>Water that talks to itself</b> <span class="d">&mdash; the sea, rivers and clouds exist, but don&#x27;t affect each other yet</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Floods</b> <span class="d">&mdash; the water rising and falling over time</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Ice in winter</b> <span class="d">&mdash; tied to the seasons</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>River networks and weather</b> <span class="d">&mdash; catchments, erosion, rain</span></span></li>
+  </ul></div>
+  <h2>In the editor</h2>
+  <div class="card"><ul class="feat">
+    <li><span class="st done">Done</span><span><b>Undo and redo</b></span></li>
+    <li><span class="st done">Done</span><span><b>Saved with the scene</b></span></li>
+    <li><span class="st done">Done</span><span><b>Debug views</b> <span class="d">&mdash; nine views of what the bake worked out</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Presets</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>River sound</b> <span class="d">&mdash; louder at the rapids and falls</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>On the map</b></span></li>
+    <li><span class="st plan">Planned</span><span><b>Rivers in pathfinding</b> <span class="d">&mdash; bots find fords and bridges to cross</span></span></li>
+    <li><span class="st plan">Planned</span><span><b>Lava</b> <span class="d">&mdash; the same rivers, as lava</span></span></li>
+  </ul></div>
+
+  <h2>Built on</h2>
+  <ul class="lines">
+    <li><a href="https://github.com/Arnklit/Waterways">Waterways</a> by Kasper Arnklit Frandsen (MIT): the river tool, its water shader, the flow and foam bake, and the Water System.</li>
+    <li>Gelatin water by IanCadle (MIT): the waterfalls, their spray, spouts and pool waves.</li>
+    <li><a href="https://o3de.org">O3DE</a> (Apache 2.0 / MIT): the terrain the rivers are carved into.</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">Part of the <a href="nitro.html">Nitro engine</a> &middot; World.</div>
+</footer>
+</body>
+</html>
