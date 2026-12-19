@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Timer - Nitro Engine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "DejaVu Sans", Verdana, sans-serif; }
+  a { color: #ff5a4e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px solid var(--red); background: radial-gradient(ellipse at 20% 0%, #3a0d0d 0%, var(--bg) 70%); }
+  header .wrap { display: flex; align-items: center; gap: 28px; padding: 40px 24px 32px; }
+  header img { width: 132px; height: 132px; }
+  h1 { margin: 0; font-size: 54px; letter-spacing: 4px; text-transform: uppercase; line-height: 1; }
+  h1 span { color: var(--red); }
+  .tag { margin: 10px 0 0; color: var(--dim); font-size: 18px; }
+  nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  h2 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; margin: 48px 0 16px; }
+  h2::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red); margin-right: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px 24px; margin: 0 0 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .ready { background: var(--red); color: #fff; }
+  .soon { border: 1px solid var(--dim); color: var(--dim); }
+  .card p { margin: 10px 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
+  .one { margin-top: 14px; max-width: 520px; }
+  code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 640px) { header .wrap { flex-direction: column; text-align: center; } nav { justify-content: center; } .shots { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+  .lines { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lines li { padding: 3px 0 3px 18px; position: relative; }
+  .lines li::before { content: ""; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; background: var(--red); }
+  kbd { background: #261e1e; border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 7px; font: 15px "DejaVu Sans Mono", monospace; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html"><img src="images/logo.png" alt="Nitro logo"></a>
+    <div>
+      <h1><span>GPU</span> Timer</h1>
+      <p class="tag">See where every millisecond of a frame goes, while you play.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="one" style="max-width:none"><img src="images/gpu-timer.jpg" alt="The GPU Timer box over a field of flowers"></div>
+
+  <h2>Opening it</h2>
+  <ul class="lines">
+    <li>Press <kbd>F9</kbd> while you play.</li>
+    <li>Press <kbd>F9</kbd> again to close it.</li>
+    <li>It works in Play, in the editor's walk, and in the Play window.</li>
+    <li>It sits in the top-right corner, out of the game's way.</li>
+    <li>A solid dark box keeps every number easy to read.</li>
+  </ul>
+
+  <h2>What it shows</h2>
+  <ul class="lines">
+    <li>Frames per second, right now.</li>
+    <li>The most frames per second the game could reach.</li>
+    <li>Milliseconds per frame for the processor and the graphics card.</li>
+    <li>Every part of the frame, in the order it's drawn.</li>
+    <li>The time each part takes, in milliseconds.</li>
+    <li>A small graph beside each row of its last 128 frames.</li>
+    <li>Spikes and stutters show up at a glance.</li>
+    <li>Numbers are smoothed, so they hold still enough to read.</li>
+  </ul>
+
+  <h2>The parts of a frame</h2>
+  <ul class="lines">
+    <li><b>Before the picture:</b> characters posed, ray tracing, culling.</li>
+    <li><b>Sky + ground:</b> sky, ocean and terrain.</li>
+    <li><b>Things:</b> models, plants, grass and effects.</li>
+    <li><b>See-through:</b> soft edges, water and clouds.</li>
+    <li><b>Editor + screen:</b> lines, overlays and on-screen text.</li>
+    <li>Each group opens into its own parts.</li>
+  </ul>
+
+  <h2>Plants, kind by kind</h2>
+  <ul class="lines">
+    <li>Every plant kind in the scene gets its own row.</li>
+    <li>Trees, bushes and flowers are timed one by one.</li>
+    <li>The slowest kind is always at the top.</li>
+    <li>You see exactly which plant is costing you.</li>
+  </ul>
+
+  <h2>Try settings while you play</h2>
+  <ul class="lines">
+    <li><kbd>[</kbd> and <kbd>]</kbd> thin out far plants less or more.</li>
+    <li><kbd>\</kbd> turns the plants' depth prepass on and off.</li>
+    <li>Change one thing and watch its row move.</li>
+  </ul>
+
+  <h2>What it's for</h2>
+  <ul class="lines">
+    <li>Finding what's slow, not guessing.</li>
+    <li>Stand where the game feels slow and open the box.</li>
+    <li>The biggest number tells you where the time goes.</li>
+    <li>It found that flowers took three quarters of a frame.</li>
+    <li>That led to the depth prepass: 30 fps became 54 fps.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ul class="lines">
+    <li>It uses the graphics card's own timestamps.</li>
+    <li>The times are the card's real work, not estimates.</li>
+    <li>Results are read a frame later, so nothing waits.</li>
+    <li>Ported from Sergey Kosarevsky's <a href="https://github.com/corporateshark/lightweightvk_ai">LightweightVK</a> (MIT).</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">Part of the Nitro engine. <a href="index.html">nitroengine.dev</a></div>
+</footer>
+</body>
+</html>
