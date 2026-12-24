@@ -31,6 +31,7 @@
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
   .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
   .one { margin-top: 14px; max-width: 520px; }
+  .wide { max-width: 100%; }
   code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
   ul { padding-left: 22px; }
   footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
@@ -72,12 +73,15 @@
   <div class="card">
     <h3>fbx2mdl <span class="status ready">Available</span></h3>
     <p>Turns FBX characters, props and animations (Mixamo and others) into GameStudio <code>.mdl</code> models, without MED plugins. Textures come along, sizes come out in quants, and walks play in place so your script moves the model.</p>
+    <p><b>New in 1.1: a window for it.</b> Pick your character, add animations, press Convert, and see the finished model moving, all inside GameStudio. It's one lite-C file you can read and change. Prefer the command prompt? That works too.</p>
+    <div class="one wide"><img src="images/fbx2mdl_window.png" alt="The fbx2mdl window: the character and animations on the left, the finished model moving on the right"></div>
     <ul>
       <li><b>Baked (MDL5):</b> every animation frame stored as a pose that <code>ent_animate</code> plays, with smooth joints on every edition.</li>
-      <li><b>Real bones (MDL7, <code>--bones</code>):</b> the skeleton itself, for heads that look at the player (<code>ent_bonerotate</code>), things held in hands (<code>vec_for_bone</code>) and smaller files. Bones work in the free edition; smooth weighted joints need Pro.</li>
+      <li><b>Real bones (MDL7):</b> the skeleton itself, for heads that look at the player (<code>ent_bonerotate</code>), things held in hands (<code>vec_for_bone</code>) and smaller files. Bones work in the free edition; smooth weighted joints need Pro.</li>
     </ul>
     <p>Comes with a demo: two converted walkers in the <i>Office</i> level, one of which turns its head to look at you.</p>
-    <p><a href="https://github.com/nitroengine/fbx2mdl">Download, demo and instructions on GitHub</a></p>
+    <p><a href="https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-window.zip">Download the window tool</a>: unpack it, open <code>fbx2mdl_window.c</code> in SED and press Run.</p>
+    <p><a href="https://github.com/nitroengine/fbx2mdl">Other downloads, demo and instructions on GitHub</a></p>
     <div class="one"><img src="images/fbx2mdl_look.jpg" alt="The bones figure turns its head to look at the camera; the baked one can't"></div>
   </div>
 
