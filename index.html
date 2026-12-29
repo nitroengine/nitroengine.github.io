@@ -105,14 +105,15 @@
     <p>VS Code reads Lite-C as plain C, so it marks good scripts as wrong. This extension makes Lite-C a language of its own, and those false errors go away. It works in Cursor too.</p>
     <div class="one wide"><img src="images/lite_c_help.png" alt="A Lite-C script in VS Code, with GameStudio's help for level_load open above the line"></div>
     <ul>
+      <li><b>F5 runs your game</b> in GameStudio, from any script of the project. If the compiler refuses a script, you land on the line it refused.</li>
+      <li><b>Marks real mistakes:</b> C that Lite-C doesn't have, such as <code>? :</code> and <code>for (var i = 0; ...)</code>, and empty-pointer checks that crash the game.</li>
       <li><b>Fill-in as you type:</b> type <code>my.</code> and you get everything an entity has, including your own names like <code>#define health skill[20]</code>. Inside a <code>PANEL</code> you get a panel's settings.</li>
       <li><b>Help in place:</b> rest the mouse on a word to read GameStudio's own help for it. It comes from your own installation.</li>
       <li><b>F12</b> jumps to where a function, action or variable is made.</li>
       <li><b>Coloring</b> that tells the engine's words from yours.</li>
     </ul>
-    <p>It doesn't look for real mistakes yet. That's next, and then a key to run the game.</p>
     <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-gamestudio.vsix">Download the extension</a>. In VS Code open Extensions, click the <code>...</code> at the top, choose <b>Install from VSIX</b>, and pick the file. Then restart VS Code and open your project's folder.</p>
-    <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">Two small scripts to try it with</a> &middot; <a href="https://github.com/nitroengine/vscode-lite-c">Instructions and source code on GitHub</a></p>
+    <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">Small scripts to try it with</a> &middot; <a href="https://github.com/nitroengine/vscode-lite-c">Instructions and source code on GitHub</a></p>
     <p>Made on Linux, not yet tried on Windows. If it gets some of your Lite-C wrong, send me that piece of script.</p>
   </div>
 
