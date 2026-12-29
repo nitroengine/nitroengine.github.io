@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nitro Engine</title>
-<meta name="description" content="Free tools for 3D GameStudio (Recast pathfinding, FBX import) and the Nitro game engine, by Jason Dube.">
+<meta name="description" content="Free tools for 3D GameStudio (Recast pathfinding, FBX import, TrenchBroom levels, Lite-C in VS Code) and the Nitro game engine, by Jason Dube.">
 <link rel="icon" href="favicon.png">
 <style>
   :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
@@ -26,6 +26,7 @@
   .card h3 { margin: 0 0 4px; font-size: 22px; }
   .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
   .ready { background: var(--red); color: #fff; }
+  .test { border: 1px solid var(--red); color: var(--ink); }
   .soon { border: 1px solid var(--dim); color: var(--dim); }
   .card p { margin: 10px 0; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -83,6 +84,36 @@
     <p><a href="https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-window.zip">Download the window tool</a>: unpack it, open <code>fbx2mdl_window.c</code> in SED and press Run.</p>
     <p><a href="https://github.com/nitroengine/fbx2mdl">Other downloads, demo and instructions on GitHub</a></p>
     <div class="one"><img src="images/fbx2mdl_look.jpg" alt="The bones figure turns its head to look at the camera; the baked one can't"></div>
+  </div>
+
+  <div class="card" id="trenchbroom">
+    <h3>TrenchBroom for GameStudio <span class="status test">First test version</span></h3>
+    <p>Build your levels in <a href="https://github.com/TrenchBroom/TrenchBroom">TrenchBroom</a>, the free level editor made for Quake. Press Compile, and about a second later you have a <code>.wmb</code> your game can load. You don't need WED: it uses GameStudio's own map compiler.</p>
+    <div class="one wide"><img src="images/trenchbroom_room.jpg" alt="Left: a crate being moved in TrenchBroom. Right: the same room running in GameStudio, with baked shadows"></div>
+    <ul>
+      <li><b>Works now:</b> blocks of any solid shape with their textures lined up, colored lights with baked shadows, dynamic lights, sounds, the camera start and the sun's direction.</li>
+      <li><b>Still to come:</b> models with actions and skills, doors and lifts made from blocks, sun and fog colors, paths, terrain, and opening old WED levels.</li>
+    </ul>
+    <p>Comes with a small test room to walk around in. The setup copies GameStudio's textures into it from your own installation.</p>
+    <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio/releases/latest/download/TrenchBroom-GameStudio.zip">Download TrenchBroom for GameStudio</a>: unpack it, start <code>Setup.exe</code>, and follow <code>README.txt</code>. You also need TrenchBroom itself (<a href="https://github.com/TrenchBroom/TrenchBroom/releases">the Win64 file</a>).</p>
+    <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio">Source code on GitHub</a></p>
+    <p>Made on Linux and tested with Wine, not yet on real Windows. If something goes wrong, please send me the text from the Compile window and your <code>.map</code> file.</p>
+  </div>
+
+  <div class="card" id="lite-c">
+    <h3>Lite-C for VS Code <span class="status test">First test version</span></h3>
+    <p>VS Code reads Lite-C as plain C, so it marks good scripts as wrong. This extension makes Lite-C a language of its own, and those false errors go away. It works in Cursor too.</p>
+    <div class="one wide"><img src="images/lite_c_help.png" alt="A Lite-C script in VS Code, with GameStudio's help for level_load open above the line"></div>
+    <ul>
+      <li><b>Fill-in as you type:</b> type <code>my.</code> and you get everything an entity has, including your own names like <code>#define health skill[20]</code>. Inside a <code>PANEL</code> you get a panel's settings.</li>
+      <li><b>Help in place:</b> rest the mouse on a word to read GameStudio's own help for it. It comes from your own installation.</li>
+      <li><b>F12</b> jumps to where a function, action or variable is made.</li>
+      <li><b>Coloring</b> that tells the engine's words from yours.</li>
+    </ul>
+    <p>It doesn't look for real mistakes yet. That's next, and then a key to run the game.</p>
+    <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-gamestudio.vsix">Download the extension</a>. In VS Code open Extensions, click the <code>...</code> at the top, choose <b>Install from VSIX</b>, and pick the file. Then restart VS Code and open your project's folder.</p>
+    <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">Two small scripts to try it with</a> &middot; <a href="https://github.com/nitroengine/vscode-lite-c">Instructions and source code on GitHub</a></p>
+    <p>Made on Linux, not yet tried on Windows. If it gets some of your Lite-C wrong, send me that piece of script.</p>
   </div>
 
   <h2 id="nitro">The Nitro engine</h2>
