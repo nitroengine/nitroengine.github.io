@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrenchBroom for GameStudio: tutorials</title>
+<meta name="description" content="Short tutorials for building 3D GameStudio levels in TrenchBroom: models, doors, lifts, sun and fog, paths, terrain and old WED levels.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "DejaVu Sans", Verdana, sans-serif; }
+  a { color: #ff5a4e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px solid var(--red); background: radial-gradient(ellipse at 20% 0%, #3a0d0d 0%, var(--bg) 70%); }
+  header .wrap { display: flex; align-items: center; gap: 28px; padding: 40px 24px 32px; }
+  header img { width: 132px; height: 132px; }
+  h1 { margin: 0; font-size: 54px; letter-spacing: 4px; text-transform: uppercase; line-height: 1; }
+  h1 span { color: var(--red); }
+  .tag { margin: 10px 0 0; color: var(--dim); font-size: 18px; }
+  nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  h2 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; margin: 48px 0 16px; }
+  h2::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red); margin-right: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px 24px; margin: 0 0 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .ready { background: var(--red); color: #fff; }
+  .test { border: 1px solid var(--red); color: var(--ink); }
+  .soon { border: 1px solid var(--dim); color: var(--dim); }
+  .card p { margin: 10px 0; }
+  .card h4 { margin: 28px 0 4px; font-size: 18px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
+  .one { margin-top: 14px; max-width: 520px; }
+  .wide { max-width: 100%; }
+  code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 640px) { header .wrap { flex-direction: column; text-align: center; } nav { justify-content: center; } .shots { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+  ol { padding-left: 26px; } ol li { margin: 7px 0; }
+  .tip { color: var(--dim); } .tip b:first-child { color: var(--ink); }
+  .list { columns: 2; } @media (max-width: 640px) { .list { columns: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html"><img src="images/logo.png" alt="Nitro logo"></a>
+    <div>
+      <h1 style="font-size:40px"><span>TrenchBroom</span> tutorials</h1>
+      <p class="tag">Building 3D GameStudio levels, in four or five steps each.</p>
+      <nav>
+        <a href="index.html#trenchbroom">Back to TrenchBroom for GameStudio</a>
+        <a href="https://github.com/nitroengine/trenchbroom-gamestudio/releases/latest/download/TrenchBroom-GameStudio.zip">Download</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Pick one</h2>
+  <p>They use the example levels in the <code>room</code> folder of the download. Not set up yet? Unpack the zip, start <code>Setup.exe</code>, and you're ready.</p>
+  <ul class="list">
+    <li><a href="#first">Your first build</a></li>
+    <li><a href="#blocks">Walls and other blocks</a></li>
+    <li><a href="#script">Your main script</a></li>
+    <li><a href="#settings">The map compiler's settings</a></li>
+    <li><a href="#light">A colored light</a></li>
+    <li><a href="#models">Models, with an action and skills</a></li>
+    <li><a href="#door">A door that swings open</a></li>
+    <li><a href="#lift">A lift</a></li>
+    <li><a href="#sun">Sun and fog</a></li>
+    <li><a href="#sky">A sky</a></li>
+    <li><a href="#paths">A path to follow</a></li>
+    <li><a href="#terrain">Terrain</a></li>
+    <li><a href="#sound">A sound, and where the game starts</a></li>
+    <li><a href="#wed">Your old WED levels</a></li>
+  </ul>
+
+  <div class="card" id="first">
+    <h3>Your first build</h3>
+    <p>Move something in the test room and walk around in it.</p>
+    <ol>
+      <li>Start TrenchBroom and open <code>room\room.map</code> from the unpacked zip. If it asks for a game, choose GameStudio.</li>
+      <li>Click the crate and move it with the arrow keys. Page Up and Page Down move it up and down.</li>
+      <li>Choose <b>Run &gt; Compile Map</b>, click <b>Build and run</b> on the left, and press <b>Compile</b>.</li>
+      <li>Walk to the crate with W A S D and the mouse. <b>Esc</b> ends the game.</li>
+    </ol>
+    <div class="one wide"><img src="images/trenchbroom_room.jpg" alt="Left: the crate being moved in TrenchBroom. Right: the same room in GameStudio"></div>
+  </div>
+
+  <div class="card" id="blocks">
+    <h3>Walls and other blocks</h3>
+    <p>Everything solid in a level is made of blocks.</p>
+    <ol>
+      <li>Open <code>room\room.map</code> and press <b>Esc</b>, so nothing is selected.</li>
+      <li>Open the <b>Face</b> tab on the right and click a texture. New blocks get this one.</li>
+      <li>Drag with the left mouse button on the floor to draw a block. Hold <b>Alt</b> while dragging to make it taller.</li>
+      <li>With the block selected, the arrow keys move it, and <b>Ctrl+D</b> makes a copy.</li>
+      <li><b>Run &gt; Compile Map &gt; Build and run &gt; Compile</b>, and look at it in the game.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Hold <b>Shift</b> and click one side of a block to give only that side another texture.</p>
+  </div>
+
+  <div class="card" id="script">
+    <h3>Your main script</h3>
+    <p>The level remembers which script starts your game, like in WED.</p>
+    <ol>
+      <li>Open your level and press <b>Esc</b>, so nothing is selected.</li>
+      <li>Open the <b>Entity</b> tab on the right. It now shows the level itself.</li>
+      <li>Double-click the value next to <code>script</code> and type the name of your script, for example <code>main.c</code>.</li>
+      <li>Check that your script loads this level: <code>level_load("mylevel.wmb");</code></li>
+      <li><b>Run &gt; Compile Map &gt; Build and run &gt; Compile</b> builds the level and starts that script.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Nothing changed in the level, only in the script? <b>Run &gt; Launch Engine</b> starts the game without building.</p>
+  </div>
+
+  <div class="card" id="settings">
+    <h3>The map compiler's settings</h3>
+    <p>The same Map Compiler window WED has.</p>
+    <ol>
+      <li>Open your level and choose <b>Run &gt; Compile Map</b>.</li>
+      <li>Click <b>Build with settings...</b> on the left and press <b>Compile</b>.</li>
+      <li>GameStudio's Map Compiler window opens. Choose what you like, for example better light quality.</li>
+      <li>Press <b>OK</b> in that window. The level is built that way.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Your choices are kept in <code>map_compiler.txt</code> in the project folder, and the other builds use them too. Delete that file to go back.</p>
+    <div class="one wide"><img src="images/trenchbroom_settings.jpg" alt="The Compile window with GameStudio's Map Compiler beside it"></div>
+  </div>
+
+  <div class="card" id="light">
+    <h3>A colored light</h3>
+    <p>Lights are baked into the level, with shadows.</p>
+    <ol>
+      <li>Open <code>room\room.map</code>. Right-click where the light should be, and choose <b>Create Point Entity &gt; Gs &gt; light</b>.</li>
+      <li>Move it up a bit with <b>Page Up</b>, so it isn't in the floor.</li>
+      <li>On the <b>Entity</b> tab, click <code>_color</code> and pick a color.</li>
+      <li>Set <code>range</code> to how far it should reach, for example <code>400</code>.</li>
+      <li><b>Build and run</b>, and look at the shadows.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Set <code>dynamic</code> to 1 for a light the engine works out while the game runs, without a baked shadow.</p>
+  </div>
+
+  <div class="card" id="models">
+    <h3>Models, with an action and skills</h3>
+    <p>See your .mdl files in TrenchBroom and give them something to do.</p>
+    <ol>
+      <li>Copy an <code>.mdl</code> file into <code>room\models</code> and open <code>room\room.map</code>.</li>
+      <li>Choose <b>Run &gt; Compile Map &gt; Update models and actions</b> and press <b>Compile</b>. Close that window, then choose <b>File &gt; Reload Entity Definitions</b>.</li>
+      <li>On the <b>Entity</b> tab, your model is now in the Entity Browser at the bottom. Drag it into the room.</li>
+      <li>Choose its <code>action</code> above, for example <code>turn_around</code>, and type <code>5</code> at <code>skill1</code>. For this action, that's the speed.</li>
+      <li><b>Build and run</b>. Your model turns.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> The actions come from your own scripts. A remark like <code>// skill1: Speed 3</code> right above an action gives the skill its name, like in WED.</p>
+    <div class="one wide"><img src="images/trenchbroom_models.jpg" alt="Barrels in the test room, with the action and skill of one of them on the right"></div>
+  </div>
+
+  <div class="card" id="door">
+    <h3>A door that swings open</h3>
+    <p>Any block can be a door. Your script moves it.</p>
+    <ol>
+      <li>Open <code>room\doors.map</code> and draw a tall, thin block, about as big as a door.</li>
+      <li>With the block selected, right-click it and choose <b>Create Brush Entity &gt; Gs &gt; mover</b>.</li>
+      <li>On the <b>Entity</b> tab, choose the <code>action</code> <code>swing_door</code>.</li>
+      <li>At <code>hinge</code>, choose the side it turns around: a red arrow side if the door is wide along the red arrow, or a green one. Without it, the door turns around its middle.</li>
+      <li><b>Build and run</b>, and walk up to it. It opens, and closes again behind you.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Skills: <code>skill1</code> how far it opens (90), <code>skill2</code> how fast (8), <code>skill3</code> how near you have to be (130). The action is in <code>doors.c</code>, to copy into your own game.</p>
+  </div>
+
+  <div class="card" id="lift">
+    <h3>A lift</h3>
+    <p>The same way, with another action.</p>
+    <ol>
+      <li>Open <code>room\doors.map</code> and draw a flat block on the floor, big enough to stand on.</li>
+      <li>With the block selected, right-click it and choose <b>Create Brush Entity &gt; Gs &gt; mover</b>.</li>
+      <li>On the <b>Entity</b> tab, choose the <code>action</code> <code>lift</code>.</li>
+      <li>Type <code>88</code> at <code>skill1</code>, how high it goes, <code>4</code> at <code>skill2</code>, how fast, and <code>2</code> at <code>skill3</code>, how many seconds it waits.</li>
+      <li><b>Build and run</b>, and step onto it.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Each door or lift becomes a small file beside your level, like <code>doors_mover1.wmb</code>. Ship these with your game too.</p>
+  </div>
+
+  <div class="card" id="sun">
+    <h3>Sun and fog</h3>
+    <p>A low sun, long shadows, and a yard that fades into the distance.</p>
+    <ol>
+      <li>Open <code>room\yard.map</code> and press <b>Esc</b>, so nothing is selected. The <b>Entity</b> tab shows the level.</li>
+      <li>Click <code>sun_color</code> and pick a color. <code>sun_tilt</code> is how high the sun stands: try <code>10</code> for long shadows, and <code>60</code> for noon.</li>
+      <li><code>sun_pan</code> is the direction it shines from. <code>ambient_color</code> is the light in the shadows.</li>
+      <li>Click <code>fog1</code> and pick the color of the fog.</li>
+      <li><b>Build and run</b>.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Your script turns the fog on: <code>fog_color = 1; camera.fog_start = 300; camera.fog_end = 1500;</code></p>
+    <div class="one wide"><img src="images/trenchbroom_dusk.jpg" alt="The yard at dusk, running in GameStudio"></div>
+  </div>
+
+  <div class="card" id="sky">
+    <h3>A sky</h3>
+    <p>Any side of a block can be a window to the sky.</p>
+    <ol>
+      <li>Open <code>room\yard.map</code>. Hold <b>Shift</b> and click the side of a wall, so only that side is selected.</li>
+      <li>Open the <b>Face</b> tab and tick <b>sky</b>.</li>
+      <li><b>Build and run</b>. You see the sky where the wall was.</li>
+      <li>For a sky of your own, put six square pictures side by side in one file: west, north, east, south, down, up. Its name has to end in <code>+6.tga</code>. Put it in the <code>images</code> folder.</li>
+      <li>Write its name in your script, in place of <code>dusk+6.tga</code> in <code>yard.c</code>.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> In your own level, close it in with walls and a ceiling, and tick <b>sky</b> on their inner sides. The sun shines in through them.</p>
+  </div>
+
+  <div class="card" id="paths">
+    <h3>A path to follow</h3>
+    <p>Place points, join them, and send something along them.</p>
+    <ol>
+      <li>Open <code>room\paths.map</code>. Right-click the floor, choose <b>Create Point Entity &gt; Gs &gt; path</b>, and do that four times, in a ring.</li>
+      <li>On the <b>Entity</b> tab, fill in <code>point</code> for each one: <code>trip1</code>, <code>trip2</code>, <code>trip3</code> and <code>trip4</code>.</li>
+      <li>Fill in <code>next</code> for each one, the point it leads to: <code>trip2</code>, <code>trip3</code>, <code>trip4</code>, and <code>trip1</code> for the last. <b>View Options &gt; Show all entity links</b> shows the lines.</li>
+      <li>Drag a barrel into the hall. Choose the <code>action</code> <code>follow_path</code>, type <code>10</code> at <code>skill1</code> for its speed, and <code>trip</code> at <code>path</code>.</li>
+      <li><b>Build and run</b>. The barrel goes round and round.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Press <b>C</b> in the game: the camera rides along another path, called <code>tour</code>. The script for it is in <code>paths.c</code>.</p>
+    <div class="one wide"><img src="images/trenchbroom_paths.jpg" alt="The points of a path, with arrows from one to the next"></div>
+  </div>
+
+  <div class="card" id="terrain">
+    <h3>Terrain</h3>
+    <p>Hills made in MED or another program.</p>
+    <ol>
+      <li>Copy your <code>.hmp</code> file into <code>room\models</code> and open <code>room\hills.map</code>.</li>
+      <li>Choose <b>Run &gt; Compile Map &gt; Update models and actions</b> and press <b>Compile</b>. Close that window, then choose <b>File &gt; Reload Entity Definitions</b>.</li>
+      <li>Click the valley that's there and press <b>Delete</b>.</li>
+      <li>Drag your terrain in from the Entity Browser. Its name starts with <code>terrain_</code>. Move it until the ruin stands on the ground.</li>
+      <li><b>Build and run</b>. The hills and the ruin throw shadows.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Terrain can be moved and sized, but not turned. Big terrain takes longer to build, up to half a minute.</p>
+    <div class="shots">
+      <img src="images/trenchbroom_terrain_editor.jpg" alt="The valley in TrenchBroom, and in the game">
+      <img src="images/trenchbroom_terrain_game.jpg" alt="The valley in TrenchBroom, and in the game">
+    </div>
+  </div>
+
+  <div class="card" id="sound">
+    <h3>A sound, and where the game starts</h3>
+    <p>Two small things every level needs.</p>
+    <ol>
+      <li>Copy a <code>.wav</code> or <code>.ogg</code> file into the <code>room</code> folder and open <code>room\room.map</code>.</li>
+      <li>Right-click where the sound should come from, and choose <b>Create Point Entity &gt; Gs &gt; sound</b>.</li>
+      <li>On the <b>Entity</b> tab, type the file's name at <code>file</code>. <code>volume</code> is how loud it is, and <code>range</code> is how far you can hear it.</li>
+      <li>Click the green box called <code>gs_position</code> and move it. The game starts there.</li>
+      <li><b>Build and run</b>.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> <code>angles</code> of the green box is where you look: tilt, pan and roll. <code>0 90 0</code> is a quarter turn.</p>
+  </div>
+
+  <div class="card" id="wed">
+    <h3>Your old WED levels</h3>
+    <p>Open levels made in WED, from A4 to A8.</p>
+    <ol>
+      <li>Copy the <code>.wmp</code> file into your project folder, with its <code>.wad</code> files and models.</li>
+      <li>Open any level of that project in TrenchBroom, because the Compile menu needs one.</li>
+      <li>Choose <b>Run &gt; Compile Map &gt; Convert old WED levels (.wmp)</b> and press <b>Compile</b>.</li>
+      <li>Close that window and choose <b>File &gt; Open</b>. Your level is there as a <code>.map</code>, with the same name.</li>
+      <li><b>Build and run</b>. This replaces the old <code>.wmb</code>, so keep a copy if you still need it.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Without TrenchBroom: drop the <code>.wmp</code> file onto <code>Setup.exe</code>. The <code>.wmp</code> itself never changes.</p>
+    <div class="shots">
+      <img src="images/trenchbroom_wed_editor.jpg" alt="A level from 2001 in TrenchBroom, and running in A8">
+      <img src="images/trenchbroom_wed_game.jpg" alt="A level from 2001 in TrenchBroom, and running in A8">
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Jason Dube &middot; <a href="mailto:jason@nitroengine.dev">jason@nitroengine.dev</a> &middot; <a href="https://github.com/nitroengine">github.com/nitroengine</a>
+  </div>
+</footer>
+<script src="zoom.js"></script>
+</body>
+</html>
