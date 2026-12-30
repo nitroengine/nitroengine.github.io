@@ -97,7 +97,7 @@
     <p>Comes with a small test room to walk around in. The setup copies GameStudio's textures into it from your own installation.</p>
     <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio/releases/latest/download/TrenchBroom-GameStudio.zip">Download TrenchBroom for GameStudio</a>: unpack it, start <code>Setup.exe</code>, and follow <code>README.txt</code>. You also need TrenchBroom itself (<a href="https://github.com/TrenchBroom/TrenchBroom/releases">the Win64 file</a>).</p>
     <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio">Source code on GitHub</a></p>
-    <p>Made on Linux and tested with Wine, not yet on real Windows. If something goes wrong, please send me the text from the Compile window and your <code>.map</code> file.</p>
+    <p>Made on Linux and tested with Wine, and also used on Windows. If something goes wrong, please send me the text from the Compile window and your <code>.map</code> file.</p>
   </div>
 
   <div class="card" id="lite-c">
@@ -105,8 +105,9 @@
     <p>VS Code reads Lite-C as plain C, so it marks good scripts as wrong. This extension makes Lite-C a language of its own, and those false errors go away. It works in Cursor too.</p>
     <div class="one wide"><img src="images/lite_c_help.png" alt="A Lite-C script in VS Code, with GameStudio's help for level_load open above the line"></div>
     <ul>
-      <li><b>F5 runs your game</b> in GameStudio, from any script of the project. If the compiler refuses a script, you land on the line it refused.</li>
+      <li><b>F5 runs your game</b> in GameStudio, from any script of the project. If the compiler refuses a script, you land on the line it refused. If a picture, sound, model or level is missing, you land on the line that names it.</li>
       <li><b>Marks real mistakes:</b> C that Lite-C doesn't have, such as <code>? :</code> and <code>for (var i = 0; ...)</code>, and empty-pointer checks that crash the game.</li>
+      <li><b>Tidies your script:</b> Format Document sets the indentation and the spaces, and leaves your cursor where it was. It never changes your code.</li>
       <li><b>Fill-in as you type:</b> type <code>my.</code> and you get everything an entity has, including your own names like <code>#define health skill[20]</code>. Inside a <code>PANEL</code> you get a panel's settings.</li>
       <li><b>Help in place:</b> rest the mouse on a word to read GameStudio's own help for it. It comes from your own installation.</li>
       <li><b>F12</b> jumps to where a function, action or variable is made.</li>
@@ -114,7 +115,7 @@
     </ul>
     <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-gamestudio.vsix">Download the extension</a>. In VS Code open Extensions, click the <code>...</code> at the top, choose <b>Install from VSIX</b>, and pick the file. Then restart VS Code and open your project's folder.</p>
     <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">Small scripts to try it with</a> &middot; <a href="https://github.com/nitroengine/vscode-lite-c">Instructions and source code on GitHub</a></p>
-    <p>Made on Linux, not yet tried on Windows. If it gets some of your Lite-C wrong, send me that piece of script.</p>
+    <p>Made on Linux, and also used on Windows. If it gets some of your Lite-C wrong, send me that piece of script.</p>
   </div>
 
   <h2 id="nitro">The Nitro engine</h2>
