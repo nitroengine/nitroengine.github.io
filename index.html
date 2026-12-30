@@ -136,17 +136,36 @@
   </div>
 
   <div class="card" id="lite-c">
-    <h3>Lite-C for VS Code <span class="status test">First test version</span></h3>
+    <h3>Lite-C for VS Code <span class="status test">Version 0.5</span></h3>
     <p>VS Code reads Lite-C as plain C, so it marks good scripts as wrong. This extension makes Lite-C a language of its own, and those false errors go away. It works in Cursor too.</p>
-    <div class="one wide"><img src="images/lite_c_help.png" alt="A Lite-C script in VS Code, with GameStudio's help for level_load open above the line"></div>
+    <p><b><a href="lite-c.html">Tutorials</a></b>, four or five steps each: run your game, find mistakes, tidy a script, help, fill-in and more.</p>
+
+    <h4>F5 runs your game</h4>
+    <p>From any script of the project. If the compiler refuses a script, you land on the line it refused. If a picture, sound, model or level is missing, you land on the line that names it. Here <code>bar.pcx</code> doesn't exist.</p>
+    <div class="one wide"><img src="images/lite_c_missing.png" alt="A script in VS Code on the line that names the missing picture, with the error window of GameStudio beside it"></div>
+
+    <h4>Marks mistakes while you type</h4>
+    <p>C that Lite-C doesn't have gets a red line, such as <code>? :</code> and <code>for (var i = 0; ...)</code>. Empty-pointer checks that crash the game get a yellow one.</p>
+    <div class="one wide"><img src="images/lite_c_mistakes.png" alt="Marked mistakes in a Lite-C script, with a message that says what to write instead"></div>
+
+    <h4>Tidies your script</h4>
+    <p>Format Document sets the indentation and the spaces, puts every <code>{</code> and <code>}</code> in one style, and leaves one empty line where there were more. Your code and comments stay the same, and so does your cursor's place. A setting chooses where the braces go.</p>
+    <div class="one wide"><img src="images/lite_c_tidy.png" alt="The same script before and after Format Document"></div>
+
+    <h4>GameStudio's help, right where you are</h4>
+    <p>Rest the mouse on a word to read GameStudio's own help for it, with the code examples. It comes from your own installation.</p>
+    <div class="one wide"><img src="images/lite_c_help.png" alt="The help for ent_create, open above the line in VS Code"></div>
+
+    <h4>Fill-in as you type</h4>
+    <p>Type <code>my.</code> and you get everything an entity has, including your own names like <code>#define health skill[20]</code>. Inside a <code>PANEL</code> you get a panel's settings.</p>
+    <div class="one wide"><img src="images/lite_c_fill_in.png" alt="The list that opens after typing enemy and a dot"></div>
+
+    <h4>Also in there</h4>
     <ul>
-      <li><b>F5 runs your game</b> in GameStudio, from any script of the project. If the compiler refuses a script, you land on the line it refused. If a picture, sound, model or level is missing, you land on the line that names it.</li>
-      <li><b>Marks real mistakes:</b> C that Lite-C doesn't have, such as <code>? :</code> and <code>for (var i = 0; ...)</code>, and empty-pointer checks that crash the game.</li>
-      <li><b>Tidies your script:</b> Format Document sets the indentation and the spaces, and leaves your cursor where it was. It never changes your code.</li>
-      <li><b>Fill-in as you type:</b> type <code>my.</code> and you get everything an entity has, including your own names like <code>#define health skill[20]</code>. Inside a <code>PANEL</code> you get a panel's settings.</li>
-      <li><b>Help in place:</b> rest the mouse on a word to read GameStudio's own help for it. It comes from your own installation.</li>
-      <li><b>F12</b> jumps to where a function, action or variable is made.</li>
-      <li><b>Coloring</b> that tells the engine's words from yours.</li>
+      <li><b>F12</b> jumps to where a function, action or variable is made, also in the engine's header files.</li>
+      <li>What goes in the brackets, while you type a call.</li>
+      <li>Coloring that tells the engine's words from yours, and members like <code>health</code> in <code>my.health</code> in their own color in most themes.</li>
+      <li>An outline of each script.</li>
     </ul>
     <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-gamestudio.vsix">Download the extension</a>. In VS Code open Extensions, click the <code>...</code> at the top, choose <b>Install from VSIX</b>, and pick the file. Then restart VS Code and open your project's folder.</p>
     <p><a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">Small scripts to try it with</a> &middot; <a href="https://github.com/nitroengine/vscode-lite-c">Instructions and source code on GitHub</a></p>

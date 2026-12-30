@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lite-C for VS Code: tutorials</title>
+<meta name="description" content="Short tutorials for writing 3D GameStudio scripts in VS Code: run the game, find mistakes, tidy scripts, help and fill-in.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --red: #e0262b; --ink: #f4f1ea; --dim: #a9a39a; --bg: #0d0b0b; --card: #181414; --line: #2c2424; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "DejaVu Sans", Verdana, sans-serif; }
+  a { color: #ff5a4e; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 4px solid var(--red); background: radial-gradient(ellipse at 20% 0%, #3a0d0d 0%, var(--bg) 70%); }
+  header .wrap { display: flex; align-items: center; gap: 28px; padding: 40px 24px 32px; }
+  header img { width: 132px; height: 132px; }
+  h1 { margin: 0; font-size: 54px; letter-spacing: 4px; text-transform: uppercase; line-height: 1; }
+  h1 span { color: var(--red); }
+  .tag { margin: 10px 0 0; color: var(--dim); font-size: 18px; }
+  nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
+  h2 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; margin: 48px 0 16px; }
+  h2::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--red); margin-right: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 22px 24px; margin: 0 0 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .status { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .ready { background: var(--red); color: #fff; }
+  .test { border: 1px solid var(--red); color: var(--ink); }
+  .soon { border: 1px solid var(--dim); color: var(--dim); }
+  .card p { margin: 10px 0; }
+  .card h4 { margin: 28px 0 4px; font-size: 18px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
+  .one { margin-top: 14px; max-width: 520px; }
+  .wide { max-width: 100%; }
+  code { background: #261e1e; padding: 1px 6px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 26px 0 40px; color: var(--dim); font-size: 15px; }
+  @media (max-width: 640px) { header .wrap { flex-direction: column; text-align: center; } nav { justify-content: center; } .shots { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+  ol { padding-left: 26px; } ol li { margin: 7px 0; }
+  .tip { color: var(--dim); } .tip b:first-child { color: var(--ink); }
+  .list { columns: 2; } @media (max-width: 640px) { .list { columns: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html"><img src="images/logo.png" alt="Nitro logo"></a>
+    <div>
+      <h1 style="font-size:40px"><span>Lite-C</span> tutorials</h1>
+      <p class="tag">Writing 3D GameStudio scripts in VS Code, in four or five steps each.</p>
+      <nav>
+        <a href="index.html#lite-c">Back to Lite-C for VS Code</a>
+        <a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-gamestudio.vsix">Download</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Pick one</h2>
+  <p>They use a few <a href="https://github.com/nitroengine/vscode-lite-c/releases/latest/download/lite-c-test.zip">small scripts to play with</a>. Download and unpack them first.</p>
+  <ul class="list">
+    <li><a href="#setup">Setting it up</a></li>
+    <li><a href="#run">Run your game</a></li>
+    <li><a href="#mistake">Find the line with the mistake</a></li>
+    <li><a href="#missing">Find a missing file</a></li>
+    <li><a href="#marks">Mistakes marked while you type</a></li>
+    <li><a href="#tidy">Tidy a script</a></li>
+    <li><a href="#braces">Choose where the braces go</a></li>
+    <li><a href="#help">Read GameStudio's help</a></li>
+    <li><a href="#fill">Fill-in as you type</a></li>
+    <li><a href="#jump">Jump around your scripts</a></li>
+  </ul>
+
+  <div class="card" id="setup">
+    <h3>Setting it up</h3>
+    <p>Once, before anything else.</p>
+    <ol>
+      <li>In VS Code, open <b>Extensions</b> (Ctrl+Shift+X), click the <code>...</code> at the top and choose <b>Install from VSIX</b>. Pick <code>lite-c-gamestudio.vsix</code>.</li>
+      <li>Restart VS Code.</li>
+      <li>Choose <b>File &gt; Open Folder</b> and open the unpacked <code>lite-c-test</code> folder. If VS Code asks whether you trust it, say yes.</li>
+      <li>Click <code>run_me.c</code>. The bottom right corner should say <b>Lite-C</b>.</li>
+      <li>If it says <b>GameStudio?</b> there, click that and choose your GStudio8 folder.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> Always open the whole folder of a project, not just one script. That way it knows the names from all your scripts.</p>
+  </div>
+
+  <div class="card" id="run">
+    <h3>Run your game</h3>
+    <p>Straight from VS Code.</p>
+    <ol>
+      <li>Open <code>run_me.c</code> and press <b>F5</b>. The game starts, and a number counts up.</li>
+      <li>Press <b>Shift+F5</b> to close it. Esc in the game does the same here.</li>
+      <li>Change <code>"It runs!"</code> to something else.</li>
+      <li>Press <b>F5</b> again. It saves your script first, so you see the new text.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> In your own project, F5 works from any script. It finds the one with <code>main</code> in it.</p>
+    <div class="one wide"><img src="images/lite_c_run.png" alt="The game, started with F5"></div>
+  </div>
+
+  <div class="card" id="mistake">
+    <h3>Find the line with the mistake</h3>
+    <p>When GameStudio refuses a script, you go straight to the line.</p>
+    <ol>
+      <li>Open <code>mistakes.c</code> and press <b>F5</b>. GameStudio refuses the script.</li>
+      <li>Look at VS Code: the cursor is on the line GameStudio refused.</li>
+      <li>Press <b>Shift+F5</b> to close GameStudio's error window.</li>
+      <li>In your own script, fix that line and press <b>F5</b> again.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> To have the error window close by itself, turn on the setting <code>lite-c.closeErrorWindow</code>.</p>
+  </div>
+
+  <div class="card" id="missing">
+    <h3>Find a missing file</h3>
+    <p>A picture, sound, model or level that isn't there.</p>
+    <ol>
+      <li>Open <code>missing.c</code> and press <b>F5</b>. GameStudio can't open <code>bar.pcx</code>.</li>
+      <li>VS Code opens <code>missing_part.c</code>, on the line that names the picture.</li>
+      <li>Press <b>Shift+F5</b> to close the error window.</li>
+      <li>In your own project, correct the name or put the file in the folder, and press <b>F5</b> again.</li>
+    </ol>
+    <div class="one wide"><img src="images/lite_c_missing.png" alt="The line that names the missing picture, with GameStudio's error window beside it"></div>
+  </div>
+
+  <div class="card" id="marks">
+    <h3>Mistakes marked while you type</h3>
+    <p>Some C doesn't work in Lite-C. You see it before you run anything.</p>
+    <ol>
+      <li>Open <code>mistakes.c</code>. Red lines are things GameStudio refuses.</li>
+      <li>Rest the mouse on the red <code>?</code> in line 12. The message says what to write instead.</li>
+      <li>Look at line 13: the same thing, written the Lite-C way.</li>
+      <li>Rest the mouse on the yellow line in line 21. That check crashes the game when <code>enemy</code> is empty. Line 22 is the safe way.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> It marks the most common ones, not every mistake. To turn the marks off, use the setting <code>lite-c.warnings</code>.</p>
+    <div class="one wide"><img src="images/lite_c_mistakes.png" alt="A marked mistake, with what to write instead"></div>
+  </div>
+
+  <div class="card" id="tidy">
+    <h3>Tidy a script</h3>
+    <p>Indentation, spaces, braces and empty lines, all at once.</p>
+    <ol>
+      <li>Open <code>messy.c</code>.</li>
+      <li>Press <b>Shift+Alt+F</b> on Windows, or <b>Ctrl+Shift+I</b> on Linux. You can also right-click and choose <b>Format Document</b>.</li>
+      <li>The script is tidy, and your cursor is still in the same place. <b>Ctrl+Z</b> brings the mess back.</li>
+      <li>To tidy only a part, select those lines, right-click and choose <b>Format Selection</b>.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> To tidy every time you save, turn on the setting <code>editor.formatOnSave</code>.</p>
+    <div class="one wide"><img src="images/lite_c_tidy.png" alt="Before and after"></div>
+  </div>
+
+  <div class="card" id="braces">
+    <h3>Choose where the braces go</h3>
+    <p>On their own line, or at the end of the line.</p>
+    <ol>
+      <li>Open the settings with <b>Ctrl+,</b> (Ctrl and the comma key).</li>
+      <li>Type <code>lite-c.braces</code> in the search box.</li>
+      <li>Choose <code>newLine</code> for braces on their own line, like in the manual, <code>sameLine</code> for the end of the line, or <code>keep</code> to leave them where they are.</li>
+      <li>Open <code>messy.c</code> and tidy it again to see the difference.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> A block that's all on one line, like <code>if (x) { y = 1; }</code>, stays on one line. How far the lines step in follows VS Code's Tab Size.</p>
+  </div>
+
+  <div class="card" id="help">
+    <h3>Read GameStudio's help</h3>
+    <p>Without leaving your script.</p>
+    <ol>
+      <li>Open <code>main.c</code> and rest the mouse on <code>ent_create</code>, in line 18.</li>
+      <li>Move the mouse into the help and scroll down. Many words have a code example at the end.</li>
+      <li>Rest the mouse on <code>add_score</code>, further down. This one is from <code>guard.c</code>, and it shows the comment written above it.</li>
+      <li>Write a comment like that above your own functions, and it shows up the same way.</li>
+    </ol>
+    <div class="one wide"><img src="images/lite_c_help.png" alt="The help for ent_create"></div>
+  </div>
+
+  <div class="card" id="fill">
+    <h3>Fill-in as you type</h3>
+    <p>Less typing, and fewer wrong names.</p>
+    <ol>
+      <li>Open <code>main.c</code>, click at the end of line 21 and press <b>Enter</b>.</li>
+      <li>Type <code>enemy.</code> with the dot. The list shows what an entity has. <code>health</code> is there too, because <code>guard.c</code> gives a skill that name.</li>
+      <li>Choose one with the arrow keys and press <b>Enter</b>.</li>
+      <li>Now type <code>ent_create(</code>. It shows what goes in the brackets, and which part you're at.</li>
+      <li>Click at the end of line 11, inside the panel, press <b>Enter</b> and type <code>al</code>. Now you get a panel's settings, like <code>alpha</code>.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> If the list doesn't open, press <b>Ctrl+Space</b>.</p>
+    <div class="one wide"><img src="images/lite_c_fill_in.png" alt="The list after enemy and a dot"></div>
+  </div>
+
+  <div class="card" id="jump">
+    <h3>Jump around your scripts</h3>
+    <p>From where a name is used to where it's made.</p>
+    <ol>
+      <li>Open <code>main.c</code> and click on <code>guard_walk</code>, in line 18.</li>
+      <li>Press <b>F12</b>. You're in <code>guard.c</code>, where it's made.</li>
+      <li>Press <b>Alt+Left</b> on Windows, or <b>Ctrl+Alt+-</b> on Linux, to go back.</li>
+      <li>Press <b>Ctrl+Shift+O</b> for a list of everything in this script. Type a few letters and press <b>Enter</b> to go there.</li>
+    </ol>
+    <p class="tip"><b>Good to know:</b> F12 also works on the engine's own names, like <code>ENTITY</code>, and on <code>#include</code> lines.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Jason Dube &middot; <a href="mailto:jason@nitroengine.dev">jason@nitroengine.dev</a> &middot; <a href="https://github.com/nitroengine">github.com/nitroengine</a>
+  </div>
+</footer>
+<script src="zoom.js"></script>
+</body>
+</html>
