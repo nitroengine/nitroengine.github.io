@@ -29,6 +29,7 @@
   .test { border: 1px solid var(--red); color: var(--ink); }
   .soon { border: 1px solid var(--dim); color: var(--dim); }
   .card p { margin: 10px 0; }
+  .card h4 { margin: 28px 0 4px; font-size: 18px; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
   .shots img, .one img { width: 100%; display: block; border: 1px solid var(--line); }
   .one { margin-top: 14px; max-width: 520px; }
@@ -87,17 +88,49 @@
   </div>
 
   <div class="card" id="trenchbroom">
-    <h3>TrenchBroom for GameStudio <span class="status test">First test version</span></h3>
+    <h3>TrenchBroom for GameStudio <span class="status test">Version 0.9</span></h3>
     <p>Build your levels in <a href="https://github.com/TrenchBroom/TrenchBroom">TrenchBroom</a>, the free level editor made for Quake. Press Compile, and about a second later you have a <code>.wmb</code> your game can load. You don't need WED: it uses GameStudio's own map compiler.</p>
     <div class="one wide"><img src="images/trenchbroom_room.jpg" alt="Left: a crate being moved in TrenchBroom. Right: the same room running in GameStudio, with baked shadows"></div>
+    <h4>Models</h4>
+    <p>Put your <code>.mdl</code> files in the project folder and they show up in TrenchBroom with their pictures. Drag one into the level, then choose its action, skills and flags. The actions and skill names are read from your scripts.</p>
+    <div class="one wide"><img src="images/trenchbroom_models.jpg" alt="Barrels placed in a room in TrenchBroom, with the action and skill of one of them on the right"></div>
+
+    <h4>Your main script and the compiler settings</h4>
+    <p>The level remembers its main script, like in WED. <b>Build and run</b> builds the level and starts it. <b>Build with settings...</b> opens the same Map Compiler window WED has, with BSP too.</p>
+    <div class="one wide"><img src="images/trenchbroom_settings.jpg" alt="TrenchBroom's Compile window with GameStudio's Map Compiler window beside it"></div>
+
+    <h4>Sun, fog and sky</h4>
+    <p>Set the color and direction of the sun, the light in the shadows and the fog colors. Walls and ceilings marked as Sky show the sky from your script.</p>
+    <div class="one wide"><img src="images/trenchbroom_dusk.jpg" alt="A yard with stone columns at dusk, with a low sun, long shadows and fog, running in GameStudio"></div>
+
+    <h4>Terrain</h4>
+    <p>Your <code>.hmp</code> terrain shows its real hills and colors in TrenchBroom, and gets baked shadows in the game.</p>
+    <div class="shots">
+      <img src="images/trenchbroom_terrain_editor.jpg" alt="A ruin in a green valley, in TrenchBroom">
+      <img src="images/trenchbroom_terrain_game.jpg" alt="The same ruin in GameStudio at dusk, with shaded hills behind it">
+    </div>
+
+    <h4>Paths</h4>
+    <p>Place the points and see the lines between them. Paths can fork, and models, moving parts or the camera can follow them.</p>
+    <div class="one wide"><img src="images/trenchbroom_paths.jpg" alt="Points of a path in TrenchBroom, with arrows from one to the next"></div>
+
+    <h4>Your old WED levels</h4>
+    <p>Levels from A4 to A8 (<code>.wmp</code>) open in TrenchBroom, with their textures, models and lights. This one was made in WED in 2001. The second picture is the same level running in A8, with a new sky from the script.</p>
+    <div class="shots">
+      <img src="images/trenchbroom_wed_editor.jpg" alt="A level from 2001 in TrenchBroom: a lawn, stone houses and a wizard">
+      <img src="images/trenchbroom_wed_game.jpg" alt="The same level running in GameStudio, with a dusk sky">
+    </div>
+
+    <h4>Also in there</h4>
     <ul>
-      <li><b>Works now:</b> blocks of any solid shape with their textures lined up, colored lights with baked shadows, dynamic lights, sounds, the camera start and the sun's direction.</li>
-      <li><b>Still to come:</b> models with actions and skills, doors and lifts made from blocks, sun and fog colors, paths, terrain, and opening old WED levels.</li>
+      <li>Doors, lifts and other moving parts, made from blocks and moved by your script</li>
+      <li>Colored lights with baked shadows, and dynamic lights</li>
+      <li>Sounds, and the camera start</li>
     </ul>
-    <p>Comes with a small test room to walk around in. The setup copies GameStudio's textures into it from your own installation.</p>
+    <p>Comes with five small levels to try: a room, doors and a lift, a yard at dusk, paths, and a valley. The setup copies GameStudio's textures from your own installation.</p>
     <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio/releases/latest/download/TrenchBroom-GameStudio.zip">Download TrenchBroom for GameStudio</a>: unpack it, start <code>Setup.exe</code>, and follow <code>README.txt</code>. You also need TrenchBroom itself (<a href="https://github.com/TrenchBroom/TrenchBroom/releases">the Win64 file</a>).</p>
     <p><a href="https://github.com/nitroengine/trenchbroom-gamestudio">Source code on GitHub</a></p>
-    <p>Made on Linux and tested with Wine, and also used on Windows. If something goes wrong, please send me the text from the Compile window and your <code>.map</code> file.</p>
+    <p>Made on Linux and tested with Wine. An early version has also been used on Windows. If something goes wrong, please send me the text from the Compile window and your <code>.map</code> file.</p>
   </div>
 
   <div class="card" id="lite-c">
